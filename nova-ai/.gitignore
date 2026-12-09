@@ -1,0 +1,15 @@
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.keystore
+
+
+# Build deliverables are published as CI artifacts / sent directly (too large for git); checksums are tracked.
+dist/*.apk
+dist/*.aab
+dist/*.zip

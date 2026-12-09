@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOVA AI</string>
+    <string name="notification_listener_label">NOVA AI — קריאת התראות</string>
+    <string name="tile_label">NOVA LIVE</string>
+    <string name="shortcut_live">NOVA LIVE</string>
+    <string name="shortcut_clean">סדר בטלפון</string>
+    <string name="shortcut_notifications">מרכז התראות</string>
+</resources>

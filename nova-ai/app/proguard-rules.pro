@@ -1,0 +1,6 @@
+-keep class com.googlecode.tesseract.android.** { *; }
+-keepattributes *Annotation*, InnerClasses
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
+-keep,includedescriptorclasses class com.nova.ai.**$$serializer { *; }
+-keepclassmembers class com.nova.ai.** { *** Companion; kotlinx.serialization.KSerializer serializer(...); }
+-dontwarn org.slf4j.**

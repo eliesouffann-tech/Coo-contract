@@ -1,0 +1,67 @@
+name: NOVA AI — Android build
+
+on:
+  push:
+    paths: ["nova-ai/**", ".github/workflows/nova-ai-android.yml"]
+  pull_request:
+    paths: ["nova-ai/**", ".github/workflows/nova-ai-android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: nova-ai
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0 platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Lint
+        run: ./gradlew --no-daemon lintDebug
+
+      - name: Assemble debug APK and release bundle
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
+
+      - name: Package and verify
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/NOVA_AI_v1.0.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/NOVA_AI_v1.0-unsigned.aab
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/NOVA_AI_v1.0.apk
+          (cd dist && sha256sum NOVA_AI_v1.0.apk NOVA_AI_v1.0-unsigned.aab > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Upload test & lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-ai-reports
+          path: |
+            nova-ai/app/build/reports/tests/
+            nova-ai/app/build/reports/lint-results-debug.html
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA_AI_v1.0
+          path: nova-ai/dist/

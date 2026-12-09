@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOVA AI</string>
+    <string name="tile_label">NOVA LIVE</string>
+    <string name="shortcut_live">NOVA LIVE</string>
+    <string name="notification_listener_label">NOVA AI — notification reading</string>
+    <string name="shortcut_clean">Tidy my phone</string>
+    <string name="shortcut_notifications">Notification center</string>
+</resources>

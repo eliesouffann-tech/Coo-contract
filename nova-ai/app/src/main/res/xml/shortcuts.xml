@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="live" android:enabled="true" android:icon="@drawable/ic_nova_tile"
+        android:shortcutShortLabel="@string/shortcut_live" android:shortcutLongLabel="@string/shortcut_live">
+        <intent android:action="com.nova.ai.action.LIVE" android:targetPackage="com.nova.ai"
+            android:targetClass="com.nova.ai.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="clean" android:enabled="true" android:icon="@drawable/ic_nova_tile"
+        android:shortcutShortLabel="@string/shortcut_clean" android:shortcutLongLabel="@string/shortcut_clean">
+        <intent android:action="com.nova.ai.action.CLEAN" android:targetPackage="com.nova.ai"
+            android:targetClass="com.nova.ai.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="notifications" android:enabled="true" android:icon="@drawable/ic_nova_tile"
+        android:shortcutShortLabel="@string/shortcut_notifications" android:shortcutLongLabel="@string/shortcut_notifications">
+        <intent android:action="com.nova.ai.action.NOTIFICATIONS" android:targetPackage="com.nova.ai"
+            android:targetClass="com.nova.ai.MainActivity" />
+    </shortcut>
+</shortcuts>
