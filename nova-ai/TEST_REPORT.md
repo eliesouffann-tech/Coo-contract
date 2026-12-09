@@ -6,11 +6,21 @@ Date: 2026-12-09 · Environment: Linux build container, JDK 21, Android SDK 36, 
 
 | Suite | Tests | Result | Executed here? |
 |---|---|---|---|
-| JVM unit tests (15 classes) | 89 | **89 passed, 0 failed** | ✅ yes (`./gradlew testDebugUnitTest -Pnova.jvmOnlyTests`) |
-| Robolectric tests: Room DB (`data/DatabaseTest`, 5) and Compose RTL/UI (`ui/RtlUiTest`, 4) | 9 | **not executed** | ❌ no. Maven Central returned HTTP 429 (rate limit) for Robolectric's large runtime jars (`nativeruntime-dist-compat`, `android-all-instrumented`) for the whole session. The tests compile and are run by the CI workflow. |
+| JVM unit tests (15 classes) | 89 | **89 passed, 0 failed** | ✅ yes |
+| Robolectric tests (JVM-simulated Android, SDK 35): Room DB (`data/DatabaseTest`, 5) and Compose RTL/UI (`ui/RtlUiTest`, 4) | 9 | **9 passed, 0 failed** | ✅ yes |
+| **Total `./gradlew testDebugUnitTest`** | **98** | **98 passed, 0 failed** | ✅ |
 | Android lint (`lintDebug`, abortOnError) | — | **0 errors**, 34 warnings (mostly "use KTX extension"), 1 hint | ✅ yes |
 | Instrumented tests on an emulator or device | — | — | ❌ none. No emulator or device was available. |
 | **Physical device testing** (Samsung SM-S938B or any other) | — | — | ❌ **not performed** |
+
+Note: Robolectric's runtime jars were throttled by Maven Central (HTTP 429) for most of the session. In
+the meantime the JVM tests ran with `-Pnova.jvmOnlyTests`. Once the throttling stopped, the full suite
+(98 tests) was run without the flag and passed.
+
+The Robolectric UI tests check that Hebrew switches layout direction to RTL (the first child of a Row is
+placed on the right), that English is LTR, that the sphere renders with an accessible label, and that
+limitation notes are visible. The DB tests check task, step, cancel, memory upsert, notification pruning
+and file-operation undo flags on an in-memory Room database.
 
 ## What the JVM tests cover
 

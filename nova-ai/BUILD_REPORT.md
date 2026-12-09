@@ -17,17 +17,15 @@ Date: 2026-12-09 (UTC) · Build host: Linux container (no device or emulator att
 ## Commands run and their results
 
 ```
-./gradlew clean testDebugUnitTest lintDebug assembleDebug -Pnova.jvmOnlyTests   → BUILD SUCCESSFUL (2m 21s)
-./gradlew bundleRelease                                                          → BUILD SUCCESSFUL (1m 56s)
-./gradlew assembleRelease                                                        → BUILD SUCCESSFUL (R8 minify + resource shrink)
-./gradlew testDebugUnitTest            (full suite incl. Robolectric)            → FAILED to resolve dependencies:
-      HTTP 429 Too Many Requests from repo.maven.apache.org for
-      org.robolectric:nativeruntime-dist-compat:1.0.18 (environment rate limit, not a code error)
+./gradlew clean testDebugUnitTest lintDebug assembleDebug   → BUILD SUCCESSFUL (98/98 tests passed, lint 0 errors)
+./gradlew bundleRelease                                      → BUILD SUCCESSFUL (1m 56s)
+./gradlew assembleRelease                                    → BUILD SUCCESSFUL (R8 minify + resource shrink)
 ```
 
-- `-Pnova.jvmOnlyTests` skips only the two Robolectric test classes (see TEST_REPORT.md), because their
-  runtime jars could not be downloaded here. CI (`.github/workflows/nova-ai-android.yml`) runs without
-  the flag.
+- For part of the session Maven Central returned HTTP 429 for Robolectric's runtime jars. In the meantime
+  the same sequence ran with `-Pnova.jvmOnlyTests` (skips only the two Robolectric test classes), and it
+  also succeeded. The final run above used no flags. The rebuilt debug APK was byte-identical (same
+  SHA-256).
 - Lint: **0 errors**, 34 warnings, 1 hint (`app/build/reports/lint-results-debug.html`).
 
 ### Errors fixed during the build
